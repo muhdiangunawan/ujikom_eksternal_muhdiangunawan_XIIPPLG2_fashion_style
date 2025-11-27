@@ -7,6 +7,7 @@ use App\Http\Controllers\BarangController;
 use App\Http\Controllers\JenisController;
 use App\Http\Controllers\JenisCrudController;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\PelangganCrudController;
 use App\Http\Controllers\PenjualanController;
 
 Route::get('/', function () {
@@ -38,12 +39,16 @@ Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan
 Route::post('/pelanggan/favorit/{barangId}', [PelangganController::class, 'tambahFavorit'])->name('pelanggan.tambahFavorit');
 Route::delete('/pelanggan/favorit/{barangId}', [PelangganController::class, 'hapusFavorit'])->name('pelanggan.hapusFavorit');
 
+// Admin CRUD Pelanggan
+Route::resource('kelola-pelanggan', PelangganCrudController::class)
+    ->names('pelangganCrud')
+    ->parameters(['kelola-pelanggan' => 'pelanggan']);
+
 // Halaman Penjualan
 Route::get('/penjualan', [PenjualanController::class, 'index'])->name('penjualan.index');
 Route::post('/penjualan/cart/{id}', [PenjualanController::class, 'addToCart'])->name('penjualan.addToCart');
 Route::get('/penjualan/cart', [PenjualanController::class, 'cart'])->name('penjualan.cart');
 Route::post('/penjualan/cart/{id}/update', [PenjualanController::class, 'updateCart'])->name('penjualan.updateCart');
 Route::delete('/penjualan/cart/{id}', [PenjualanController::class, 'removeFromCart'])->name('penjualan.removeFromCart');
-Route::post('/penjualan/cart/clear', [PenjualanController::class, 'clearCart'])->name('penjualan.clearCart');
 Route::post('/penjualan/checkout', [PenjualanController::class, 'checkout'])->name('penjualan.checkout');
 Route::get('/penjualan/struk/{id}', [PenjualanController::class, 'struk'])->name('penjualan.struk');

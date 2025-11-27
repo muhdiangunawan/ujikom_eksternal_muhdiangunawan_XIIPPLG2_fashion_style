@@ -43,14 +43,8 @@
                     <!-- Daftar Item Keranjang -->
                     <div class="col-md-8">
                         <div class="card">
-                            <div class="card-header d-flex justify-content-between align-items-center">
+                            <div class="card-header">
                                 <h3 class="card-title">Item di Keranjang</h3>
-                                <form action="{{ route('penjualan.clearCart') }}" method="POST" onsubmit="confirmDelete(event, 'Apakah Anda yakin ingin menghapus semua item dari keranjang?'); return false;" class="d-inline">
-                                    @csrf
-                                    <button type="submit" class="btn btn-sm btn-danger">
-                                        <i class="fas fa-trash"></i> Kosongkan Keranjang
-                                    </button>
-                                </form>
                             </div>
                             <div class="card-body p-0">
                                 <table class="table table-striped">
@@ -88,8 +82,9 @@
                                                 </td>
                                                 <td><strong>Rp{{ number_format($item['subtotal'], 0, ',', '.') }}</strong></td>
                                                 <td>
-                                                    <form action="{{ route('penjualan.removeFromCart', $item['id']) }}" method="POST" onsubmit="confirmDelete(event, 'Apakah Anda yakin ingin menghapus produk ini dari keranjang?'); return false;" class="d-inline">
+                                                    <form action="{{ route('penjualan.removeFromCart', $item['id']) }}" method="POST" onsubmit="return confirm('Apakah Anda yakin ingin menghapus produk ini dari keranjang?');" class="d-inline">
                                                         @csrf
+                                                        @method('DELETE')
                                                         <button type="submit" class="btn btn-sm btn-danger">
                                                             <i class="fas fa-trash"></i>
                                                         </button>
@@ -122,14 +117,28 @@
                                 <form action="{{ route('penjualan.checkout') }}" method="POST">
                                     @csrf
                                     <div class="form-group">
+                                        <label for="pelanggan_id">Pilih Pelanggan <span class="text-danger">*</span></label>
+                                        <select name="pelanggan_id" id="pelanggan_id" class="form-control" required>
+                                            <option value="">-- Pilih Pelanggan --</option>
+                                            @foreach($pelanggans as $pelanggan)
+                                                <option value="{{ $pelanggan->id }}" {{ old('pelanggan_id') == $pelanggan->id ? 'selected' : '' }}>
+                                                    {{ $pelanggan->name }} ({{ $pelanggan->email }})
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        @error('pelanggan_id')
+                                            <div class="text-danger">{{ $message }}</div>
+                                        @enderror
+                                    </div>
+                                    <div class="form-group">
                                         <label for="kode_diskon">Kode Diskon</label>
                                         <div class="input-group">
-                                            <input type="text" name="kode_diskon" id="kode_diskon" class="form-control" placeholder="Masukkan kode (contoh: AuraBelanja11.11)">
+                                            <input type="text" name="kode_diskon" id="kode_diskon" class="form-control" placeholder="Masukkan kode (contoh: Belanja11.11)">
                                             <div class="input-group-append">
                                                 <span class="input-group-text"><i class="fas fa-percent"></i></span>
                                             </div>
                                         </div>
-                                        <small class="text-muted">Gunakan kode <strong>AuraBelanja11.11</strong> untuk diskon 30%</small>
+                                        <small class="text-muted">Gunakan kode <strong>Belanja11.11</strong> untuk diskon 50%</small>
                                     </div>
                                     <div class="d-flex justify-content-between mb-3">
                                         <h5>Total Pembayaran:</h5>
@@ -137,7 +146,7 @@
                                     </div>
                                     <div class="form-group">
                                         <label for="total_bayar">Total Bayar</label>
-                                        <input type="number" name="total_bayar" id="total_bayar" class="form-control" 
+                                        <input type="number" name="total_bayar" id="total_bayar" class="form-control"
                                                value="{{ $cartTotal }}" min="{{ $cartTotal }}" required>
                                         <small class="text-muted">Minimal: Rp{{ number_format($cartTotal, 0, ',', '.') }}</small>
                                     </div>

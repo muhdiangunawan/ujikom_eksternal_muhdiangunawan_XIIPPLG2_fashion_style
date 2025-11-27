@@ -36,10 +36,10 @@
                         <div class="card-body" style="max-width: 400px; margin: 0 auto; background: white;">
                             <!-- Header Struk -->
                             <div class="text-center mb-3">
-                                <h3 class="mb-0"><strong>TOKO OLAHRAGA</strong></h3>
-                                <p class="mb-1" style="font-size: 12px;">Jl. Raya Olahraga No. 123</p>
+                                <h3 class="mb-0"><strong>FASHION STYLE</strong></h3>
+                                <p class="mb-1" style="font-size: 12px;">Jl.Bojong No. 123</p>
                                 <p class="mb-1" style="font-size: 12px;">Telp: (021) 1234-5678</p>
-                                <p class="mb-2" style="font-size: 12px;">Email: info@tokoolahraga.com</p>
+                                <p class="mb-2" style="font-size: 12px;">Email: StyleFashion@gmail.com</p>
                                 <hr style="border-top: 1px dashed #000; margin: 10px 0;">
                             </div>
 
@@ -54,7 +54,7 @@
                                     <span>{{ $penjualan->tanggal_penjualan->format('d/m/Y H:i') }}</span>
                                 </div>
                                 <div class="d-flex justify-content-between mb-1">
-                                    <span>Kasir:</span>
+                                    <span>Pelanggan:</span>
                                     <span>{{ $penjualan->user->name }}</span>
                                 </div>
                                 <hr style="border-top: 1px dashed #000; margin: 10px 0;">

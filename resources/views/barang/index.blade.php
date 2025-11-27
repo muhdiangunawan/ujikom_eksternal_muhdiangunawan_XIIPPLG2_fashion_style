@@ -25,9 +25,15 @@
         @endif
 
         <div class="card">
-          <div class="card-header d-flex justify-content-between align-items-center">
-            <h3 class="card-title">Daftar Barang</h3>
-            <a href="{{ route('barangs.create') }}" class="btn btn-primary btn-sm">Tambah Barang</a>
+          <div class="card-header d-flex align-items-center flex-wrap">
+            <h3 class="card-title mr-auto">Daftar Barang</h3>
+            <form method="GET" class="input-group input-group-sm mr-2" style="max-width: 260px;">
+              <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama atau kategori...">
+              <div class="input-group-append">
+                <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
+              </div>
+            </form>
+            <a href="{{ route('barangs.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus mr-1"></i> Tambah Barang</a>
           </div>
           <div class="card-body table-responsive p-0">
             <table class="table table-hover text-nowrap">
@@ -58,11 +64,15 @@
                     <td>Rp{{ number_format($barang->harga, 0, ',', '.') }}</td>
                     <td>{{ $barang->stok }}</td>
                     <td>
-                      <a href="{{ route('barangs.edit', $barang) }}" class="btn btn-warning btn-sm">Edit</a>
+                      <a href="{{ route('barangs.edit', $barang) }}" class="btn btn-warning btn-sm" title="Edit Barang">
+                        <i class="fas fa-edit"></i> Edit
+                      </a>
                       <form action="{{ route('barangs.destroy', $barang) }}" method="POST" class="d-inline" onsubmit="confirmDelete(event, 'Apakah Anda yakin ingin menghapus barang ini?'); return false;">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm">Hapus</button>
+                        <button type="submit" class="btn btn-danger btn-sm" title="Hapus Barang">
+                          <i class="fas fa-trash"></i> Hapus
+                        </button>
                       </form>
                     </td>
                   </tr>
@@ -82,5 +92,3 @@
     </section>
   </div>
 @endsection
-
-

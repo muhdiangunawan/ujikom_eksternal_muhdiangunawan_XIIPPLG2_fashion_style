@@ -28,12 +28,6 @@
                 <a href="{{ route('jenis.index') }}" class="btn btn-light" title="Kembali ke daftar jenis"><i class="fas fa-chevron-left mr-1"></i> Semua Jenis</a>
               </div>
               <div class="col-md-6">
-                <form method="GET" class="input-group" action="">
-                  <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari dalam kategori ini...">
-                  <div class="input-group-append">
-                    <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search mr-1"></i> Cari</button>
-                  </div>
-                </form>
               </div>
             </div>
 

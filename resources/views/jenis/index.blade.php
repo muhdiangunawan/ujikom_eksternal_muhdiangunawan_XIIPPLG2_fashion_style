@@ -6,7 +6,7 @@
       <div class="container-fluid">
         <div class="row mb-2">
           <div class="col-sm-6">
-            <h1>Jenis Olahraga</h1>
+            <h1>Jenis Produk</h1>
           </div>
           <div class="col-sm-6">
             <ol class="breadcrumb float-sm-right">
@@ -28,7 +28,7 @@
                   <div class="input-group-prepend">
                     <span class="input-group-text"><i class="fas fa-search"></i></span>
                   </div>
-                  <input id="searchInput" type="text" class="form-control" placeholder="Cari jenis (mis. Sepak bola, Badminton)">
+                  <input id="searchInput" type="text" class="form-control" placeholder="Cari jenis">
                 </div>
               </div>
               <div class="col-md-6 text-md-right mt-2 mt-md-0">
@@ -53,7 +53,7 @@
                     @if($j->ikon)
                       <i class="{{ $j->ikon }}" aria-hidden="true"></i>
                     @else
-                      <i class="far fa-futbol" aria-hidden="true"></i>
+                      <i class="bi bi-flower3" aria-hidden="true"></i>
                     @endif
                   </span>
                   <span class="chip-text">{{ $j->nama }}</span>
@@ -72,7 +72,7 @@
                         @if($j->ikon)
                           <i class="{{ $j->ikon }} text-muted" style="font-size:48px;" aria-hidden="true"></i>
                         @else
-                          <i class="fas fa-basketball-ball text-muted" style="font-size:48px;" aria-hidden="true"></i>
+                          <i class="bi bi-flower3 text-muted" style="font-size:48px;" aria-hidden="true"></i>
                         @endif
                       </div>
                       <div class="card-body">
@@ -105,7 +105,7 @@
     .category-hover:hover { transform: translateY(-2px); box-shadow: 0 .5rem 1rem rgba(0,0,0,.15) !important; }
     .chip { transition: background-color .15s ease, color .15s ease; cursor: pointer; }
     .chip.active { background-color: #007bff !important; color: #fff !important; }
-    .chip.active .badge { background-color: rgba(255,255,255,.25) !important; }
+    .chip.active .badge { background-color: rgba(223, 214, 214, 0.25) !important; }
   </style>
 
   <script>

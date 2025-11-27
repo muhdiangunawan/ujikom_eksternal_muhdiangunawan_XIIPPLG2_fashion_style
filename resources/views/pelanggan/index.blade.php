@@ -47,11 +47,14 @@
 
             <!-- Card Tabel Pelanggan -->
             <div class="card">
-                <div class="card-header">
-                    <h3 class="card-title">
+                <div class="card-header d-flex align-items-center">
+                    <h3 class="card-title mr-auto">
                         <i class="fas fa-users mr-2"></i>Daftar Pelanggan yang Menggunakan Aplikasi
                     </h3>
                     <div class="card-tools">
+                        <a href="{{ route('pelangganCrud.index') }}" class="btn btn-primary btn-sm mr-2">
+                            <i class="fas fa-cog mr-1"></i> Kelola Pelanggan
+                        </a>
                         <span class="badge badge-primary">Total: {{ $pelanggans->total() }} Pelanggan</span>
                     </div>
                 </div>
@@ -83,15 +86,15 @@
                                                 } else {
                                                     $initials = strtoupper(substr($pelanggan->name, 0, 2));
                                                 }
-                                                
+
                                                 // Warna berbeda berdasarkan ID user
                                                 $colors = ['3498db', 'e74c3c', '2ecc71', 'f39c12', '9b59b6', '1abc9c', '34495e', 'e67e22', 'c0392b', '16a085', '27ae60', '2980b9', '8e44ad', 'f1c40f', '95a5a6', 'd35400'];
                                                 $colorIndex = $avatarSeed % count($colors);
                                                 $bgColor = $colors[$colorIndex];
                                             @endphp
-                                            <img src="https://ui-avatars.com/api/?name={{ urlencode($pelanggan->name) }}&size=80&background={{ $bgColor }}&color=fff&bold=true&font-size=0.5" 
+                                            <img src="https://ui-avatars.com/api/?name={{ urlencode($pelanggan->name) }}&size=80&background={{ $bgColor }}&color=fff&bold=true&font-size=0.5"
                                                  onerror="this.onerror=null; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'80\'%3E%3Crect width=\'80\' height=\'80\' fill=\'%23{{ $bgColor }}\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' dominant-baseline=\'middle\' text-anchor=\'middle\' fill=\'white\' font-size=\'24\' font-weight=\'bold\'%3E{{ $initials }}%3C/text%3E%3C/svg%3E';"
-                                                 class="img-circle mr-2" 
+                                                 class="img-circle mr-2"
                                                  alt="{{ $pelanggan->name }}"
                                                  style="width: 40px; height: 40px; object-fit: cover; border: 2px solid #ddd;">
                                             <div>
@@ -141,52 +144,7 @@
             </div>
 
             <!-- Statistik Card -->
-            <div class="row mt-4">
-                <div class="col-lg-3 col-6">
-                    <div class="small-box bg-info">
-                        <div class="inner">
-                            <h3>{{ $totalPelanggans }}</h3>
-                            <p>Total Pelanggan</p>
-                        </div>
-                        <div class="icon">
-                            <i class="ion ion-person-add"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-6">
-                    <div class="small-box bg-success">
-                        <div class="inner">
-                            <h3>{{ $pelangganBulanIni }}</h3>
-                            <p>Pelanggan Bulan Ini</p>
-                        </div>
-                        <div class="icon">
-                            <i class="ion ion-stats-bars"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-6">
-                    <div class="small-box bg-warning">
-                        <div class="inner">
-                            <h3>{{ $totalFavorit }}</h3>
-                            <p>Total Produk Favorit</p>
-                        </div>
-                        <div class="icon">
-                            <i class="ion ion-heart"></i>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-3 col-6">
-                    <div class="small-box bg-danger">
-                        <div class="inner">
-                            <h3>{{ $rataRataFavorit }}</h3>
-                            <p>Rata-rata Favorit/Pelanggan</p>
-                        </div>
-                        <div class="icon">
-                            <i class="ion ion-pie-graph"></i>
-                        </div>
-                    </div>
-                </div>
-            </div>
+           
         </div>
     </section>
 </div>

@@ -14,7 +14,7 @@
 <div class="login-box">
   <div class="card card-outline card-primary">
     <div class="card-header text-center">
-      <a href="{{ url('/') }}" class="h1"><b>Gym</b>Fits</a>
+      <a href="{{ url('/') }}" class="h1"><b>Fashion Style</b></a>
     </div>
     <div class="card-body">
       <p class="login-box-msg">Silakan masuk untuk memulai sesi</p>
@@ -38,16 +38,7 @@
           </div>
         </div>
         @error('password')<small class="text-danger d-block mb-2">{{ $message }}</small>@enderror
-        <div class="row">
-          <div class="col-8">
-            <div class="icheck-primary">
-              <input type="checkbox" id="remember" name="remember" {{ old('remember') ? 'checked' : '' }}>
-              <label for="remember">
-                Ingat saya
-              </label>
-            </div>
-          </div>
-          <div class="col-4">
+      
             <button type="submit" class="btn btn-primary btn-block">Masuk</button>
           </div>
         </div>

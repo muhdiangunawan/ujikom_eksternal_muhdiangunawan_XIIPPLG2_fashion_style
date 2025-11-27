@@ -24,12 +24,6 @@
         <div class="card">
           <div class="card-header d-flex align-items-center flex-wrap">
             <h3 class="card-title mr-auto">Daftar Jenis</h3>
-            <form method="GET" class="input-group input-group-sm mr-2" style="max-width: 260px;">
-              <input type="text" name="q" value="{{ request('q') }}" class="form-control" placeholder="Cari nama jenis...">
-              <div class="input-group-append">
-                <button class="btn btn-outline-secondary" type="submit"><i class="fas fa-search"></i></button>
-              </div>
-            </form>
             <a href="{{ route('jenisCrud.create') }}" class="btn btn-primary btn-sm"><i class="fas fa-plus mr-1"></i> Tambah Jenis</a>
           </div>
           <div class="card-body p-0 table-responsive">

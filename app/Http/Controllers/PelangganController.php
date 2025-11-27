@@ -22,7 +22,7 @@ class PelangganController extends Controller
         // Statistik untuk dashboard
         $totalPelanggans = User::count();
         $pelangganBulanIni = User::where('created_at', '>=', now()->startOfMonth())->count();
-        
+
         // Hitung total favorit dari semua user (lebih efisien)
         $usersWithFavorit = User::withCount('favoritBarangs')->get();
         $totalFavorit = $usersWithFavorit->sum('favorit_barangs_count');

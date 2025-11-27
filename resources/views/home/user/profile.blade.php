@@ -21,31 +21,31 @@
         <div class="container-fluid">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="card card-primary card-outline">
-                        <div class="card-body box-profile">
+                    <div class="card card-secondary card-outline">
+                        <div class="card-body box-" style="background-color: #ffffff; color: #000000;">
                             <div class="text-center">
-                                <img class="profile-user-img img-fluid img-circle" src="{{ asset('assets/img/user2-160x160.jpeg') }}" onerror="this.onerror=null;this.src='{{ asset('assets/img/default-150x150.png') }}';" alt="User profile picture">
+                                <img class="img-user img-fluid img-circle" src="{{ $user->photo ? asset('storage/'.$user->photo) : asset('assets/img/default-150x150.png') }}" alt="User picture">
                             </div>
-                            <h3 class="profile-username text-center">{{ $user->name ?? 'User' }}</h3>
-                            <p class="text-muted text-center">Member</p>
+                            <h3 class="-username text-center" style="color: #000000;">{{ $user->name ?? 'User' }}</h3>
+                            <p class="text-muted text-center" style="color: #666666;"></p>
                             <ul class="list-group list-group-unbordered mb-3">
-                                <li class="list-group-item">
-                                    <b>Transaksi</b> <span class="float-right">12</span>
+                                <li class="list-group-item" style="background-color: #ffffff; color: #000000;">
+                                    <b>Transaksi</b> <span class="float-right">2</span>
                                 </li>
-                                <li class="list-group-item">
-                                    <b>Wishlist</b> <span class="float-right">5</span>
+                                <li class="list-group-item" style="background-color: #ffffff; color: #000000;">
+                                    <b>Wishlist</b> <span class="float-right">2</span>
                                 </li>
-                                <li class="list-group-item">
+                                <li class="list-group-item" style="background-color: #ffffff; color: #000000;">
                                     <b>Poin</b> <span class="float-right">320</span>
                                 </li>
                             </ul>
-                            <a href="#" class="btn btn-primary btn-block"><b>Ikuti</b></a>
+
                         </div>
                     </div>
                 </div>
 
                 <div class="col-md-8">
-                    <div class="card">
+                    <div class="card" style="background-color: #ffffff; color: #000000;">
                         <div class="card-header p-2">
                             <ul class="nav nav-pills">
                                 <li class="nav-item"><a class="nav-link active" href="#info" data-toggle="tab">Informasi</a></li>
@@ -56,9 +56,9 @@
                             <div class="tab-content">
                                 <div class="active tab-pane" id="info">
                                     @if(session('status'))
-                                        <div class="alert alert-success">{{ session('status') }}</div>
+                                        <div class="alert alert-secondary">{{ session('status') }}</div>
                                     @endif
-                                    <form class="form-horizontal" method="POST" action="{{ route('profile.update') }}">
+                                    <form class="form-horizontal" method="POST" action="{{ route('profile.update') }}" enctype="multipart/form-data">
                                         @csrf
                                         @method('PUT')
                                         <div class="form-group row">
@@ -75,17 +75,16 @@
                                                 @error('email')<small class="text-danger">{{ $message }}</small>@enderror
                                             </div>
                                         </div>
-                                        
                                         <div class="form-group row">
                                             <div class="offset-sm-3 col-sm-9">
-                                                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+                                                <button type="submit" class="btn btn-secondary">Simpan Perubahan</button>
                                             </div>
                                         </div>
                                     </form>
                                 </div>
                                 <div class="tab-pane" id="password">
                                     @if(session('status_password'))
-                                        <div class="alert alert-success">{{ session('status_password') }}</div>
+                                        <div class="alert alert-secondary">{{ session('status_password') }}</div>
                                     @endif
                                     <form class="form-horizontal" method="POST" action="{{ route('profile.updatePassword') }}">
                                         @csrf
@@ -112,7 +111,7 @@
                                         </div>
                                         <div class="form-group row">
                                             <div class="offset-sm-4 col-sm-8">
-                                                <button type="submit" class="btn btn-danger">Ubah Password</button>
+                                                <button type="submit" class="btn btn-secondary">Ubah Password</button>
                                             </div>
                                         </div>
                                     </form>

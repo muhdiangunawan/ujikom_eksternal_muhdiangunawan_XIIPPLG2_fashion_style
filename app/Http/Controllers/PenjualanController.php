@@ -73,8 +73,9 @@ class PenjualanController extends Controller
     {
         $cart = session()->get('cart', []);
         $cartTotal = array_sum(array_column($cart, 'subtotal'));
+        $pelanggans = User::orderBy('name')->get();
 
-        return view('penjualan.cart', compact('cart', 'cartTotal'));
+        return view('penjualan.cart', compact('cart', 'cartTotal', 'pelanggans'));
     }
 
     /**
@@ -142,8 +143,17 @@ class PenjualanController extends Controller
         $diskonNominal = 0;
 
         // Terapkan diskon jika kode valid
-        if ($kodeDiskon === 'AuraBelanja11.11') {
+        if ($kodeDiskon === 'Belanja11.11') {
+            $diskonNominal = (int) floor($totalSebelumDiskon * 0.50); // 50%
+        }
+         if ($kodeDiskon === 'Belanja22.22') {
+            $diskonNominal = (int) floor($totalSebelumDiskon * 0.40); // 40%
+        }
+         if ($kodeDiskon === 'Belanja33.33') {
             $diskonNominal = (int) floor($totalSebelumDiskon * 0.30); // 30%
+        }
+         if ($kodeDiskon === 'Belanja44.44') {
+            $diskonNominal = (int) floor($totalSebelumDiskon * 0.20); // 20%
         }
 
         $totalSetelahDiskon = max($totalSebelumDiskon - $diskonNominal, 0);
@@ -152,10 +162,7 @@ class PenjualanController extends Controller
             'total_bayar' => 'required|numeric|min:' . $totalSetelahDiskon,
         ]);
 
-        $user = Auth::user();
-        if (!$user) {
-            $user = User::first();
-        }
+        $user = User::findOrFail($request->input('pelanggan_id'));
 
         $totalHarga = $totalSetelahDiskon;
         $totalBayar = (int) $request->input('total_bayar');
@@ -219,12 +226,5 @@ class PenjualanController extends Controller
         return view('penjualan.struk', compact('penjualan'));
     }
 
-    /**
-     * Hapus semua item dari keranjang
-     */
-    public function clearCart()
-    {
-        session()->forget('cart');
-        return back()->with('success', 'Keranjang berhasil dikosongkan');
-    }
+
 }

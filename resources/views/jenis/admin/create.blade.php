@@ -26,7 +26,7 @@
             <div class="card-body">
               <div class="form-group">
                 <label>Nama</label>
-                <input type="text" name="nama" value="{{ old('nama') }}" class="form-control @error('nama') is-invalid @enderror" placeholder="Contoh: Sepatu" required>
+                <input type="text" name="nama" value="{{ old('nama') }}" class="form-control @error('nama') is-invalid @enderror" placeholder="" required>
                 @error('nama')<div class="invalid-feedback">{{ $message }}</div>@enderror
                   <small class="form-text text-muted">Nama akan digunakan untuk membuat slug otomatis.</small>
               </div>
@@ -42,7 +42,7 @@
             </div>
           </form>
         </div>
-        
+
       </div>
     </section>
   </div>

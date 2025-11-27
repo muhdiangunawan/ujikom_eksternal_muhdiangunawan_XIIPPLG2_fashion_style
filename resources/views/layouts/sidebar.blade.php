@@ -72,7 +72,7 @@
               <li class="nav-item">
                 <form action="{{ route('logout') }}" method="POST">
                   @csrf
-                  <button type="submit" class="nav-link btn btn-link p-0 text-left" style="color: #c2c7d0;">
+                  <button type="submit" class="nav-link btn btn-link p-2,3 text-left" style="color: #c2c7d0;">
                   <i class="far fa-circle nav-icon"></i>
                   <p>Logout</p>
                   </button>

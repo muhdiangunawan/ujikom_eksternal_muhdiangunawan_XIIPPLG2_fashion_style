@@ -18,10 +18,10 @@ class DatabaseSeeder extends Seeder
 
         // Ensure a known login exists
         User::updateOrCreate(
-            ['email' => 'msetiawanrizki@gmail.com'],
+            ['email' => 'dianmarhas@gmail.com'],
             [
                 'name' => 'Test User',
-                'password' => Hash::make('AURA4EVER123'),
+                'password' => Hash::make('dian123'),
                 'email_verified_at' => now(),
             ]
         );

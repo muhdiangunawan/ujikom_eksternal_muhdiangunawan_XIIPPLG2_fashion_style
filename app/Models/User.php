@@ -54,4 +54,12 @@ class User extends Authenticatable
         return $this->belongsToMany(Barang::class, 'user_favorit_barangs', 'user_id', 'barang_id')
             ->withTimestamps();
     }
+
+    /**
+     * Relasi ke Penjualan
+     */
+    public function penjualan()
+    {
+        return $this->hasMany(Penjualan::class);
+    }
 }

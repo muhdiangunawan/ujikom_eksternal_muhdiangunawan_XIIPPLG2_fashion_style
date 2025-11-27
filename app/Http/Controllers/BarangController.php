@@ -9,36 +9,44 @@ use App\Models\Jenis;
 
 class BarangController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $barangs = Barang::latest()->paginate(10);
+        $query = Barang::query();
+
+        // Pencarian berdasarkan nama atau kategori
+        if ($request->has('q') && !empty($request->q)) {
+            $search = $request->q;
+            $query->where(function($q) use ($search) {
+                $q->where('nama', 'LIKE', '%' . $search . '%')
+                  ->orWhere('kategori', 'LIKE', '%' . $search . '%');
+            });
+        }
+
+        $barangs = $query->paginate(12)->withQueryString();
         return view('barang.index', compact('barangs'));
     }
 
     public function create()
     {
-        $jenisList = Jenis::query()->orderBy('nama')->pluck('nama');
-        return view('barang.create', compact('jenisList'));
+        return view('barang.create');
     }
 
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kategori' => ['nullable', 'string', 'max:100'],
-            'harga' => ['required', 'integer', 'min:0'],
-            'stok' => ['required', 'integer', 'min:0'],
-            'deskripsi' => ['nullable', 'string'],
-            'gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
+            'nama' => 'required|string|max:255',
+            'harga' => 'required|numeric|min:0',
+            'stok' => 'required|integer|min:0',
+            'kategori' => 'nullable|string|max:255',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         if ($request->hasFile('gambar')) {
-            $validated['gambar'] = $request->file('gambar')->store('barangs', 'public');
+            $validated['gambar'] = $request->file('gambar')->store('barang', 'public');
         }
 
         Barang::create($validated);
-
-        return redirect()->route('barangs.index')->with('success', 'Barang berhasil ditambahkan.');
+        return redirect()->route('barangs.index')->with('success', 'Barang berhasil ditambahkan');
     }
 
     public function show(Barang $barang)
@@ -48,40 +56,30 @@ class BarangController extends Controller
 
     public function edit(Barang $barang)
     {
-        $jenisList = Jenis::query()->orderBy('nama')->pluck('nama');
-        return view('barang.edit', compact('barang', 'jenisList'));
+        return view('barang.edit', compact('barang'));
     }
 
     public function update(Request $request, Barang $barang)
     {
         $validated = $request->validate([
-            'nama' => ['required', 'string', 'max:255'],
-            'kategori' => ['nullable', 'string', 'max:100'],
-            'harga' => ['required', 'integer', 'min:0'],
-            'stok' => ['required', 'integer', 'min:0'],
-            'deskripsi' => ['nullable', 'string'],
-            'gambar' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,webp', 'max:2048'],
+            'nama' => 'required|string|max:255',
+            'harga' => 'required|numeric|min:0',
+            'stok' => 'required|integer|min:0',
+            'kategori' => 'nullable|string|max:255',
+            'gambar' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
 
         if ($request->hasFile('gambar')) {
-            if ($barang->gambar) {
-                Storage::disk('public')->delete($barang->gambar);
-            }
-            $validated['gambar'] = $request->file('gambar')->store('barangs', 'public');
+            $validated['gambar'] = $request->file('gambar')->store('barang', 'public');
         }
 
         $barang->update($validated);
-
-        return redirect()->route('barangs.index')->with('success', 'Barang berhasil diperbarui.');
+        return redirect()->route('barangs.index')->with('success', 'Barang berhasil diperbarui');
     }
 
     public function destroy(Barang $barang)
     {
-        if ($barang->gambar) {
-            Storage::disk('public')->delete($barang->gambar);
-        }
         $barang->delete();
-
-        return redirect()->route('barangs.index')->with('success', 'Barang berhasil dihapus.');
+        return redirect()->route('barangs.index')->with('success', 'Barang berhasil dihapus');
     }
 }
